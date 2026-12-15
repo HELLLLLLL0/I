@@ -4,6 +4,19 @@ const statusText = document.getElementById("status");
 const retry = document.getElementById("retry");
 retry.addEventListener("click", () => location.reload());
 
+function resizeGame() {
+  const module = window.gameInstance?.Module;
+  const canvas = module?.canvas;
+  if (!canvas || !module.setCanvasSize) return;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (width > 0 && height > 0 && (canvas.width !== width || canvas.height !== height)) {
+    module.setCanvasSize(width, height);
+  }
+}
+
+window.addEventListener("resize", () => requestAnimationFrame(resizeGame));
+
 function showError() {
   loading.hidden = false;
   progressBar.hidden = true;
@@ -25,6 +38,7 @@ loader.onload = () => {
         onRuntimeInitialized() {
           loading.hidden = true;
           window.SendMessage = window.gameInstance.SendMessage;
+          resizeGame();
           document.querySelector("canvas")?.focus();
         },
         onAbort: showError
@@ -37,5 +51,8 @@ loader.onload = () => {
 };
 document.head.appendChild(loader);
 window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    window.parent.postMessage({ type: "snow-rider-exit-fullscreen" }, location.origin);
+  }
   if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].includes(event.code)) event.preventDefault();
 });

@@ -16,8 +16,13 @@
     .fullscreen-button:focus-visible, a:focus-visible { outline: 3px solid #d6a8ff; outline-offset: 4px; }
     .game-stage { flex: 1; min-height: 60dvh; display: flex; background: #000; }
     .game-stage iframe { display: block; width: 100%; min-height: 60dvh; border: 0; flex: 1; }
-    .game-stage:fullscreen { width: 100%; height: 100%; }
-    .game-stage:fullscreen iframe { height: 100%; }
+    body.game-expanded { overflow: hidden; }
+    .game-stage.is-expanded { position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; min-height: 0; }
+    .game-stage.is-expanded iframe { height: 100%; min-height: 0; }
+    .game-stage:fullscreen { width: 100%; height: 100%; min-height: 0; }
+    .game-stage:fullscreen iframe { height: 100%; min-height: 0; }
+    .exit-fullscreen { display: none; position: absolute; top: 12px; right: 12px; z-index: 2; box-shadow: 0 2px 12px #0008; }
+    .game-stage.is-expanded .exit-fullscreen { display: block; }
     .game-footer { padding: 10px 24px; color: #b9a7c9; font-size: .875rem; line-height: 1.5; }
     .game-footer a { color: #dac0ff; }
     #fullscreen-status { margin: 0; }
@@ -33,33 +38,17 @@
     <a href="../../index.html">← Game Hub</a>
     <h1>Snow Rider 3D</h1>
     <div class="game-actions">
-      <button class="fullscreen-button" id="fullscreen" type="button">Fullscreen</button>
+      <button class="fullscreen-button" id="fullscreen" type="button" aria-controls="game-stage" aria-expanded="false">Fullscreen</button>
     </div>
   </header>
   <main class="game-stage" id="game-stage">
-    <iframe id="game" src="game.html" title="Snow Rider 3D by gamebiz" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+    <button class="fullscreen-button exit-fullscreen" id="exit-fullscreen" type="button">Exit fullscreen</button>
+    <iframe id="game" src="game.html?v=fullscreen-2" title="Snow Rider 3D by gamebiz" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
   </main>
   <footer class="game-footer">
     Snow Rider 3D by gamebiz. Steer with ← / →. Jump with ↑.
     <p id="fullscreen-status" role="status"></p>
   </footer>
-  <script>
-    const stage = document.getElementById("game-stage");
-    const fullscreen = document.getElementById("fullscreen");
-    const status = document.getElementById("fullscreen-status");
-    fullscreen.addEventListener("click", async () => {
-      status.textContent = "";
-      if (!stage.requestFullscreen) {
-        status.textContent = "Fullscreen is not supported in this browser.";
-        return;
-      }
-      try {
-        await stage.requestFullscreen();
-        document.getElementById("game").focus();
-      } catch {
-        status.textContent = "Fullscreen could not open. You can keep playing in this window.";
-      }
-    });
-  </script>
+  <script src="fullscreen.js?v=2"></script>
 </body>
 </html>
