@@ -48,19 +48,6 @@
     "iframe": "./games/bitlife/index.html"
   },
   {
-    "id": "polytrack",
-    "title": "PolyTrack",
-    "openInPlace": true,
-    "image": "./games/polytrack/images/icons/cover512x512.png",
-    "iframe": "./games/polytrack/index.html"
-  },
-  {
-    "id": "escape-road-3",
-    "title": "Escape Road 3",
-    "image": "./games/escape-road-3/cover.svg",
-    "iframe": "./games/escape-road-3/index.html"
-  },
-  {
     "id": "snow-rider-3d",
     "title": "Snow Rider 3D",
     "image": "./games/snow-rider-3d/cover.png",
