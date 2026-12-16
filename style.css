@@ -44,6 +44,8 @@ body {
 
 /* 🎮 CARD */
 .game-card {
+  color: inherit;
+  text-decoration: none;
   position: relative; /* 🔥 important */
   width: 100%;
   aspect-ratio: 1 / 1;

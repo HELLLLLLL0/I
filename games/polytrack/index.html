@@ -4,35 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="frame-src 'self'">
   <title>PolyTrack | Game Hub</title>
   <link rel="stylesheet" href="../../style.css">
   <style>
-    main { max-width: 720px; margin: 8vh auto; padding: 28px; }
-    .cover { width: min(100%, 320px); border-radius: 24px; }
-    p { line-height: 1.6; color: #d6c9e2; }
-    a { color: #d8a6ff; }
-    .play { display: inline-block; padding: 14px 28px; margin: 12px 0; border-radius: 12px; background: #8c00ff; color: white; text-decoration: none; font-weight: 700; }
-    .play:hover, .play:focus-visible { background: #a833ff; }
-    .performance { display: flex; align-items: center; gap: 10px; width: fit-content; font-weight: 700; cursor: pointer; }
-    .performance input { margin: 0; width: 20px; height: 20px; accent-color: #8c00ff; }
-    #graphics-help { margin: 6px 0 4px 30px; font-size: .925rem; }
+    body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; height: 100dvh; }
+    header, #graphics:not([hidden]), label { display: flex; align-items: center; gap: 10px; }
+    header { padding: 10px 20px; gap: 18px; flex-wrap: wrap; min-height: 52px; }
+    a { color: #ddbcff; }
+    h1 { font-size: 1.125rem; margin: 0; }
+    #graphics { margin-left: auto; font-size: .9rem; }
+    label { cursor: pointer; gap: 7px; }
+    input { width: 18px; height: 18px; margin: 0; accent-color: #8c00ff; }
+    button { cursor: pointer; background: #8c00ff; padding: 7px 12px; color: white; border: 0; border-radius: 8px; font: inherit; }
+    button:hover { background: #a833ff; }
+    :focus-visible { outline: 3px solid #d5a8ff; outline-offset: 3px; }
+    iframe { width: 100%; height: 100%; min-height: 0; border: 0; background: #171b39; }
+    footer { padding: 8px 20px; color: #c8b9d6; font-size: .8rem; line-height: 1.45; }
+    @media (max-width: 600px), (max-height: 480px) {
+      header { padding: 8px 10px; min-height: 0; gap: 8px 12px; font-size: .875rem; }
+      h1 { font-size: 1rem; }
+      #graphics { font-size: .8rem; flex-wrap: wrap; }
+      footer { padding: 5px 10px; font-size: .75rem; }
+    }
   </style>
 </head>
 <body>
-  <main>
+  <header>
     <a href="../../index.html">← Game Hub</a>
     <h1>PolyTrack</h1>
-    <img class="cover" src="images/icons/cover512x512.png" alt="PolyTrack racing game">
-    <p>Original game by <a href="https://www.kodub.com/">Kodub.com</a>. This is an unofficial, noncommercial reupload, not affiliated with, endorsed by, or sponsored by Kodub.com, CrazyGames, Poki or itch.io.</p>
     <div id="graphics" hidden>
-      <label class="performance"><input type="checkbox" id="performance" aria-describedby="graphics-help"> Performance mode</label>
-      <p id="graphics-help">Renders at 75% with fewer effects for smoother racing.</p>
+      <label title="75% render scale with fewer effects"><input type="checkbox" id="performance"> Performance mode</label>
+      <button id="apply" type="button" hidden>Apply &amp; restart</button>
+      <span id="graphics-help" role="status"></span>
     </div>
-    <a class="play" href="game.html">Play PolyTrack</a>
-    <p>Drive with WASD or the arrow keys. Press R or Enter to restart.</p>
-    <p>For the official version, visit <a href="https://www.crazygames.com/game/polytrack">PolyTrack on CrazyGames</a>. Online features may be unavailable in this local version.</p>
-    <p><a href="https://www.kodub.com/terms/polytrack">PolyTrack terms</a></p>
-  </main>
+  </header>
+  <!-- Apply saved graphics before the local game reads its settings. -->
   <script src="graphics.js"></script>
+  <iframe id="game" title="PolyTrack" src="game.html" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+  <footer>
+    PolyTrack by <a href="https://www.kodub.com/" target="_blank" rel="noopener noreferrer">Kodub.com</a>.
+    Unofficial reupload. Not affiliated with, endorsed by, or sponsored by Kodub.com, CrazyGames, Poki or itch.io.
+    <a href="https://www.crazygames.com/game/polytrack" target="_blank" rel="noopener noreferrer">Official version on CrazyGames ↗</a>
+  </footer>
+  <script>
+    const game = document.getElementById('game');
+    game.addEventListener('load', () => {
+      if (document.activeElement === document.body) game.focus();
+    });
+  </script>
 </body>
 </html>

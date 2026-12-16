@@ -9,6 +9,7 @@
   ]);
   const checkbox = document.getElementById('performance');
   const panel = document.getElementById('graphics');
+  const apply = document.getElementById('apply');
 
   function read(key) {
     const value = localStorage.getItem(key);
@@ -25,44 +26,44 @@
     return settings && [...preset].every(([key, value]) => settings.get(key) === value);
   }
 
-  function refresh() {
-    try {
-      const settings = read(settingsKey);
-      const previous = read(backupKey);
-      checkbox.checked = settings === null || Boolean(previous && isActive(settings));
-      panel.hidden = false;
-    } catch {
-      // Leave unreadable settings alone. The regular Play link still works.
-      panel.hidden = true;
-    }
+  function save(enabled) {
+    const settings = read(settingsKey) || new Map();
+    const previous = read(backupKey);
+    if (enabled) {
+      if (previous && isActive(settings)) return;
+      const original = [...settings].filter(([key]) => preset.has(key));
+      localStorage.setItem(backupKey, JSON.stringify(original));
+      for (const [key, value] of preset) settings.set(key, value);
+    } else if (previous && isActive(settings)) {
+      // Keep changes to controls, sound, language and other options.
+      for (const key of preset.keys()) {
+        if (previous.has(key)) settings.set(key, previous.get(key));
+        else settings.delete(key);
+      }
+    } else return;
+    localStorage.setItem(settingsKey, JSON.stringify([...settings]));
+    if (!enabled) localStorage.removeItem(backupKey);
   }
-  refresh();
-  window.addEventListener('pageshow', refresh);
 
-  document.querySelector('.play').addEventListener('click', event => {
-    if (panel.hidden || checkbox.disabled) return;
-    try {
-      const settings = read(settingsKey) || new Map();
-      const previous = read(backupKey);
-      if (checkbox.checked) {
-        if (previous && isActive(settings)) return;
-        const original = [...settings].filter(([key]) => preset.has(key));
-        localStorage.setItem(backupKey, JSON.stringify(original));
-        for (const [key, value] of preset) settings.set(key, value);
-      } else if (previous && isActive(settings)) {
-        // Keep changes to controls, sound, language and other options.
-        for (const key of preset.keys()) {
-          if (previous.has(key)) settings.set(key, previous.get(key));
-          else settings.delete(key);
-        }
-      } else return;
-      localStorage.setItem(settingsKey, JSON.stringify([...settings]));
-      if (!checkbox.checked) localStorage.removeItem(backupKey);
-    } catch {
-      event.preventDefault();
-      checkbox.disabled = true;
-      document.getElementById('graphics-help').textContent =
-        'Couldn’t save graphics changes. Press Play again to use your current settings.';
-    }
-  });
+  try {
+    // The game opens immediately. Seed the preset only on the first visit.
+    if (read(settingsKey) === null) save(true);
+    const initial = Boolean(read(backupKey) && isActive(read(settingsKey)));
+    checkbox.checked = initial;
+    panel.hidden = false;
+    checkbox.addEventListener('change', () => {
+      apply.hidden = checkbox.checked === initial;
+    });
+    apply.addEventListener('click', () => {
+      try {
+        save(checkbox.checked);
+        location.reload();
+      } catch {
+        document.getElementById('graphics-help').textContent = 'Couldn’t save graphics changes.';
+      }
+    });
+  } catch {
+    // If storage is unavailable or unreadable, still launch the game.
+    panel.hidden = true;
+  }
 })();

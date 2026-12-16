@@ -50,6 +50,7 @@
   {
     "id": "polytrack",
     "title": "PolyTrack",
+    "openInPlace": true,
     "image": "./games/polytrack/images/icons/cover512x512.png",
     "iframe": "./games/polytrack/index.html"
   },

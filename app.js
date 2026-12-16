@@ -38,8 +38,13 @@ fetch("./games.json?ts=" + Date.now())
     gameGrid.innerHTML = "";
 
     games.forEach((game) => {
-      const card = document.createElement("div");
+      const card = document.createElement("a");
       card.className = "game-card";
+      card.href = game.iframe;
+      if (!game.openInPlace) {
+        card.target = "_blank";
+        card.rel = "noopener";
+      }
 
       const image = document.createElement("img");
       image.className = "game-thumb";
@@ -50,7 +55,7 @@ fetch("./games.json?ts=" + Date.now())
       }
 
       image.src = game.image || "https://via.placeholder.com/300";
-      image.alt = game.title;
+      image.alt = ""; // The visible heading already labels the card link.
 
       const info = document.createElement("div");
       info.className = "game-info";
@@ -62,10 +67,6 @@ fetch("./games.json?ts=" + Date.now())
       info.appendChild(title);
       card.appendChild(image);
       card.appendChild(info);
-
-      card.addEventListener("click", () => {
-        window.open(game.iframe, "_blank");
-      });
 
       gameGrid.appendChild(card);
     });
