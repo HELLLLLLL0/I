@@ -2,6 +2,10 @@
 venv/
 __pycache__/
 node_modules/
+.env
+.env.local
+.env.*.local
+.vercel/
 
 # Large Silksong archive parts are fetched directly and cached by the loader.
 games/hollow-knight-silksong-master/StreamingAssets/aa/WebGL.zip
