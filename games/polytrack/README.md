@@ -6,4 +6,6 @@ Hosting conditions: https://www.kodub.com/terms/polytrack (dated 2026-02-26). Ke
 
 `index.html` is the attribution/launch page. `game.html` is the official entry HTML with a title, noindex metadata and the developer-documented `polytrackModConfiguration = { unblocked: true }` setting. Official JavaScript, models, tracks and audio are unchanged. The game may contact Kodub services; online features are not guaranteed on an unofficial host.
 
-`ASSETS.sha256` records downloaded asset hashes (excluding this README, the launch page, modified game HTML and the checksum file itself).
+The launcher's `graphics.js` offers a performance preset using the game's own settings. It starts checked in a new browser profile. Existing players can select it before pressing Play. Turning it off restores the previous graphics values without replacing unrelated preferences. If graphics are changed inside the game, those settings take priority on the next visit.
+
+`ASSETS.sha256` records downloaded asset hashes (excluding this README, launcher files, modified game HTML and the checksum file itself).
